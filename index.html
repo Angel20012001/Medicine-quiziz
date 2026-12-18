@@ -393,7 +393,7 @@ let currentGroup='toate';
 const groups=[...new Set(medicamente.map(m=>m.g))];
 function renderChips(){document.getElementById('groupChips').innerHTML=`<button onclick="setGroup('toate')" style="padding:8px 14px;border-radius:980px;border:none;cursor:pointer;background:${currentGroup==='toate'?'#0071e3':'#fff'};color:${currentGroup==='toate'?'#fff':'#1d1d1f'}">Toate</button>`+groups.map(g=>`<button onclick="setGroup('${g}')" style="padding:8px 14px;border-radius:980px;border:none;cursor:pointer;background:${currentGroup===g?'#0071e3':'#fff'};color:${currentGroup===g?'#fff':'#1d1d1f'}">${g}</button>`).join('')}
 function setGroup(g){currentGroup=g;renderChips();filterMeds()}
-function renderMeds(list){document.getElementById('medGrid').innerHTML=list.map(m=>`<div class="med"><div style="font-size:28px">💊</div><h3>${m.n}</h3><div class="latin">${m.c}</div><div class="use">Grupa: ${m.g}</div><span class="tag">${m.g}</span><div class="dose"><b>Clasa farmacologică</b><br>${m.c}</div></div>`).join('')}
+function renderMeds(list){document.getElementById('medGrid').innerHTML=list.map(m=>`<div class="med"><div style="font-size:28px">💊</div><h3>${m.n}</h3><span class="tag">${m.g}</span><div class="dose"><b>Clasa farmacologică</b><br>${m.c}</div></div>`).join('')}
 function filterMeds(){const q=document.getElementById('search').value.toLowerCase();let list=medicamente.filter(m=>currentGroup==='toate'||m.g===currentGroup);if(q)list=list.filter(m=>(m.n+' '+m.c+' '+m.g).toLowerCase().includes(q));renderMeds(list)}
 renderChips(); renderMeds(medicamente); document.getElementById('medCount').textContent=`${medicamente.length} medicamente • ${groups.length} grupe`;
 </script>
